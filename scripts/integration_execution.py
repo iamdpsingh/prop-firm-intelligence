@@ -367,12 +367,13 @@ def main():
         )
         nav = Decimal(valuation["equity"])
         assert nav == Decimal("999.97")
-        call(risk, {"id": "release", "action": "release", "order_id": "buy"})
         call(
             risk,
             {
-                "id": "risk2",
-                "action": "risk_update",
+                "id": "settle:T1",
+                "action": "settle",
+                "order_id": "buy",
+                "remaining_quantity": "0",
                 "risk": {
                     "equity": str(nav),
                     "peak_equity": "1000",
